@@ -62,7 +62,7 @@ nav a.l{color:var(--muted);text-decoration:none;font-size:14px}nav a.l:hover{col
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top">Viscous Time Astro</a>
-  <a class="l" href="#hubble">Hubble results</a><a class="l" href="#benchmarks">Benchmarks</a>
+  <a class="l" href="#hubble">Hubble results</a><a class="l" href="#lensing">Lensing</a><a class="l" href="#benchmarks">Benchmarks</a><a class="l" href="#gallery">Gallery</a>
   <a class="l" href="#prepare">Prepare an image</a><a class="l" href="#questions">Questions</a>
   <a class="btn primary" href="#test" style="padding:8px 14px;font-size:14px">Test your image</a>
 </div></nav>
@@ -148,6 +148,53 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{col
 </div></section>
 
 <style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:28px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.fig{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig button{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:16px 18px 18px;color:var(--muted);font-size:15px}
+.fig figcaption b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{border-left:2px solid var(--cyan);padding:4px 0 4px 14px}
+.why b{display:block;margin-bottom:4px}.why span{color:var(--muted);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gal figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal button{padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.gal button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal figcaption{padding:12px 14px 14px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px;flex:1}
+.gal figcaption b{color:var(--ink);font-size:15px}
+.gal figcaption a{margin-top:auto;font:500 13px var(--mono);color:var(--cyan)}
+dialog.lb{max-width:min(96vw,1500px);width:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:#05080f;color:var(--ink)}
+dialog.lb::backdrop{background:rgba(2,4,9,.88)}
+dialog.lb img{display:block;max-width:min(96vw,1500px);max-height:80vh;width:auto;height:auto;margin:0 auto}
+dialog.lb .bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:14px;color:var(--muted)}
+dialog.lb .bar a,dialog.lb .bar button{flex:none}
+</style>
+<section id="lensing"><div class="wrap">
+  <div class="eyebrow">Gravitational lensing, up close</div>
+  <h2>One continuous arc where a standard filter sees fragments</h2>
+  <p class="lead">The galaxy cluster MACS J0416 is so massive that it bends the light of a galaxy far behind it into a giant arc. The yellow circles mark where the published lensing catalogue places the multiple images of that galaxy. Both methods below were allowed to flag the same 5% of the pixels.</p>
+  <div class="duo">
+    <figure class="fig"><button type="button" data-lb="assets/lens_giant_arc.jpg" data-cap="MACS J0416 giant lensing arc: Viscous Time Astro (cyan) against the Frangi filter (orange dashes), with the catalogue positions in yellow."><img src="assets/lens_giant_arc.jpg" alt="Close-up of the MACS J0416 giant lensing arc, traced in cyan by Viscous Time Astro and in broken orange segments by the Frangi filter" loading="lazy" width="1120" height="950"></button>
+      <figcaption><b>The giant arc, traced in one piece</b>Viscous Time Astro (cyan) follows the arc as a single unbroken structure of 1,887 pixels. It covers 74% of a narrow corridor along the arc, and 99% of the pixels it flags lie on the arc itself. The Frangi ridge filter (orange dashes), a standard tool for this task, covers 49% and breaks the arc into pieces.</figcaption></figure>
+    <figure class="fig"><button type="button" data-lb="assets/lens_arclets.jpg" data-cap="Faint arclets in MACS J0416 found with everything brighter than 4σ masked, using two filters."><img src="assets/lens_arclets.jpg" alt="Small faint arclets around the MACS J0416 cluster outlined in cyan, found below four times the noise level" loading="lazy" width="1060" height="950"></button>
+      <figcaption><b>Faint arclets below the usual limit</b>With everything brighter than four times the noise masked out, the two-filter mode still finds small curved arclets around the cluster, larger than anything in 20 randomised control images. When one filter is rotated by 180°, which breaks the real alignment between the two, the signal disappears.</figcaption></figure>
+  </div>
+  <div class="why">
+    <div><b>Measure the whole arc</b><span>Because the arc comes out as one piece, its length, width and curvature can be read straight from the result. This is the shape information used to model the lens.</span></div>
+    <div><b>Find more lensed galaxies</b><span>Each faint arclet is another magnified background galaxy, and another clue to how much mass, dark matter included, the cluster holds.</span></div>
+    <div><b>Trust what you find</b><span>Every detection is checked against randomised control images, and with two filters a structure must appear in both, in the same direction.</span></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="downloads/figures/viscous_time_astro_real_hubble_lensing_and_xdf.png" download>Download the full figure (PNG)</a></p>
+</div></section>
+
+
+<style>
 .charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 @media(max-width:980px){.charts{grid-template-columns:minmax(0,1fr)}}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -169,6 +216,32 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{col
   </div>
   <p class="method">At arc brightness of 2.25 to 3 times the noise, Viscous Time Astro recovers about 2.4 times as many arc pixels as the Frangi filter and wins in 11 or 12 of 12 positions. Broad filters such as Sato and Starlet flag more pixels on arcs, but respond just as strongly to round blobs, so they cannot tell the two apart. Simply adding two filters together recovers slightly more of a real structure, but then reports a 4σ single-filter artefact as its top detection in 12 of 12 cases; the two-filter mode (left group in the third chart; “Added” is the simple sum, “One filter” a single image) does so in 6 of 12 at 4σ and 2 of 12 at 3σ. Both studies were repeated by our control group with identical counts, and the 720-run study was rerun again on a separate machine with byte-identical results.</p>
 </div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="eyebrow">Gallery</div>
+  <h2>Figures and images to download</h2>
+  <p class="lead">Click any image to enlarge it. The files are free to share with the credit “Viscous Time Astro by Viscous Time Technologies. Hubble data: NASA, ESA and STScI.”</p>
+  <div class="gal">
+    <figure><button type="button" data-lb="downloads/figures/viscous_time_astro_real_hubble_lensing_and_xdf.png" data-cap="Real Hubble showcase: The MACS J0416 giant arc against the Frangi filter, faint arclets below 4σ, the star-free XDF field and a shielded bright star."><img src="assets/g_fig3.jpg" alt="Real Hubble showcase" loading="lazy"></button>
+      <figcaption><b>Real Hubble showcase</b>The MACS J0416 giant arc against the Frangi filter, faint arclets below 4σ, the star-free XDF field and a shielded bright star.<a href="downloads/figures/viscous_time_astro_real_hubble_lensing_and_xdf.png" download>Download: Full figure, PNG</a></figcaption></figure>
+    <figure><button type="button" data-lb="downloads/figures/viscous_time_astro_benchmark_432_runs.png" data-cap="Benchmark, 432 runs: Faint arcs and round blobs, compared with the Frangi, Sato, Starlet and matched-filter methods."><img src="assets/g_fig1.jpg" alt="Benchmark, 432 runs" loading="lazy"></button>
+      <figcaption><b>Benchmark, 432 runs</b>Faint arcs and round blobs, compared with the Frangi, Sato, Starlet and matched-filter methods.<a href="downloads/figures/viscous_time_astro_benchmark_432_runs.png" download>Download: Full figure, PNG</a></figcaption></figure>
+    <figure><button type="button" data-lb="downloads/figures/viscous_time_astro_two_filter_study_720_runs.png" data-cap="Two-filter study, 720 runs: Real structure kept in both filters, single-filter artefacts such as trails and ghosts rejected."><img src="assets/g_fig2.jpg" alt="Two-filter study, 720 runs" loading="lazy"></button>
+      <figcaption><b>Two-filter study, 720 runs</b>Real structure kept in both filters, single-filter artefacts such as trails and ghosts rejected.<a href="downloads/figures/viscous_time_astro_two_filter_study_720_runs.png" download>Download: Full figure, PNG</a></figcaption></figure>
+    <figure><button type="button" data-lb="downloads/figures/viscous_time_astro_star_shield_calibration.png" data-cap="Star shield, three clusters: Bright stars and their diffraction spikes masked, while the galaxies around them are kept."><img src="assets/g_fig4.jpg" alt="Star shield, three clusters" loading="lazy"></button>
+      <figcaption><b>Star shield, three clusters</b>Bright stars and their diffraction spikes masked, while the galaxies around them are kept.<a href="downloads/figures/viscous_time_astro_star_shield_calibration.png" download>Download: Full figure, PNG</a></figcaption></figure>
+    <figure><button type="button" data-lb="assets/arc_base.jpg" data-cap="MACS J0416 in colour: Hubble Frontier Fields, F606W and F814W filters, 1024 × 1024 pixels."><img src="assets/g_arc.jpg" alt="MACS J0416 in colour" loading="lazy"></button>
+      <figcaption><b>MACS J0416 in colour</b>Hubble Frontier Fields, F606W and F814W filters, 1024 × 1024 pixels.<a href="assets/arc_base.jpg" download>Download: Image, JPG</a></figcaption></figure>
+    <figure><button type="button" data-lb="assets/deep_base.jpg" data-cap="eXtreme Deep Field: A star-free region of the deepest Hubble image, three filters."><img src="assets/g_deep.jpg" alt="eXtreme Deep Field" loading="lazy"></button>
+      <figcaption><b>eXtreme Deep Field</b>A star-free region of the deepest Hubble image, three filters.<a href="assets/deep_base.jpg" download>Download: Image, JPG</a></figcaption></figure>
+    <figure><button type="button" data-lb="assets/star_base.jpg" data-cap="Deep field, bright star: The centre of the eXtreme Deep Field with a very bright star, three filters."><img src="assets/g_star.jpg" alt="Deep field, bright star" loading="lazy"></button>
+      <figcaption><b>Deep field, bright star</b>The centre of the eXtreme Deep Field with a very bright star, three filters.<a href="assets/star_base.jpg" download>Download: Image, JPG</a></figcaption></figure>
+    <figure><button type="button" data-lb="assets/stars3_base.jpg" data-cap="MACS J0717 in colour: A lensing cluster with three bright stars, F606W and F814W filters."><img src="assets/g_stars3.jpg" alt="MACS J0717 in colour" loading="lazy"></button>
+      <figcaption><b>MACS J0717 in colour</b>A lensing cluster with three bright stars, F606W and F814W filters.<a href="assets/stars3_base.jpg" download>Download: Image, JPG</a></figcaption></figure>
+  </div>
+</div></section>
+<dialog class="lb" id="lb"><img id="lbImg" alt=""><div class="bar"><span id="lbCap"></span><span style="display:flex;gap:10px"><a class="btn" id="lbDl" download style="padding:6px 12px;font-size:13px">Download</a><button class="btn" type="button" id="lbX" style="padding:6px 12px;font-size:13px">Close</button></span></div></dialog>
+
 
 <style>
 .steps{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;margin-top:30px;align-items:start}
@@ -246,6 +319,16 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
   <div class="eyebrow">Prepare an image</div>
   <h2>Where to find images and how to cut them to size</h2>
   <p class="lead">Full Hubble and Webb mosaics are hundreds of megabytes. The service analyses a 1024 × 1024 pixel window, so the simplest route is to cut that window out first.</p>
+  <div class="box" style="margin-top:24px">
+    <h3>What “raw data” means here</h3>
+    <p>A telescope camera records many raw frames. Before analysis they are calibrated (bias, dark and flat-field corrections) and combined into one <b>science image</b>. Hubble and Webb archive images are already in this form. The service needs that science image as a FITS file, with the pixel values still proportional to the light received, which astronomers call <b>linear</b>. A JPEG or PNG, or any image that has been stretched, sharpened or noise-reduced, has already lost the faint signal the engine looks for.</p>
+    <p style="margin-top:10px"><b>Before you upload, check that your file:</b></p>
+    <ul><li>is a FITS file (<code>.fits</code>, <code>.fit</code> or <code>.fts</code>) holding one image; for a file with several planes the first one is used</li>
+    <li>is the science image, not a weight, exposure or error map</li>
+    <li>is linear: saved before any stretch, sharpening or noise reduction</li>
+    <li>is at most 80 MB and 8192 × 8192 pixels; larger images are analysed at their centre over 1024 × 1024 pixels</li>
+    <li>for two filters: shows the same field on the same pixel grid</li></ul>
+  </div>
   <div class="prep">
     <div class="box"><h3>1. Download a science image</h3>
       <p>Public images are free from the Mikulski Archive for Space Telescopes (MAST). Good starting points:</p>
@@ -268,7 +351,15 @@ python3 cutout_fits_1024.py mosaic_f775w_sci.fits my_f775w.fits \
         --ref my_f775w.fits</pre>
       <p>The service checks the sky coordinates of both files and tells you if they do not match.</p>
       <h3 style="margin-top:16px">Your own telescope data</h3>
-      <p>Upload a calibrated, stacked image that is still linear: before any stretch, noise reduction or sharpening. For colour cameras, upload one colour channel.</p></div>
+      <p>Upload a calibrated, stacked image that is still linear: before any stretch, noise reduction or sharpening. In Siril, PixInsight, DeepSkyStacker or Astro Pixel Processor, save the stacked result as a 32-bit FITS file before you stretch it. For colour cameras, split the channels and upload one of them.</p></div>
+  </div>
+  <div class="box" style="margin-top:22px">
+    <h3>What to expect</h3>
+    <ul><li><b>Time:</b> about 5 to 10 seconds per analysis.</li>
+    <li><b>Your image with three layers</b> you can switch on and off, blink and zoom: cyan for arc-like structures, amber for compact structures, and pink for what was set aside (stars, spikes and bright objects).</li>
+    <li><b>A verdict in plain words:</b> candidate structures detected, a weaker partial signal, or nothing beyond what random noise produces in the control images.</li>
+    <li><b>A table</b> of the largest structures with their size, position and shape.</li></ul>
+    <p style="margin-top:10px">A long cyan shape that follows a faint feature you can see in the image is the strongest kind of result. Compact amber detections are usually the bright cores of galaxies. Treat every detection as a candidate and confirm it with other filters, other images or published catalogues.</p>
   </div>
 </div></section>
 
@@ -286,6 +377,15 @@ summary{cursor:pointer;font-weight:600;font-size:17px}details p{color:var(--mute
     <details><summary>What happens to my images and my details?</summary><p>Images are processed in a temporary folder and deleted as soon as the result is returned. We keep your name, e-mail address and the number of analyses you ran. Write to info.astro@vtt-tech.com to unsubscribe or to have your details removed.</p></details>
     <details><summary>Can I run it on a full survey or inside my own pipeline?</summary><p>Yes. The online test is limited to single windows. For full mosaics, batch runs on Hubble, Webb, Euclid or Rubin data, or a licence for your own systems, write to info.astro@vtt-tech.com.</p></details>
     <details><summary>How does the method work?</summary><p>It measures how consistently the brightness pattern around each pixel follows one direction, and how smoothly that direction bends from pixel to pixel, then links the pixels that agree into structures. The method is patent pending. A technical summary is available on request.</p></details>
+  </div>
+  <h3 style="margin-top:34px">New to astronomy? Start here</h3>
+  <div class="faq">
+    <details><summary>What is gravitational lensing?</summary><p>Mass bends light. A cluster of galaxies is so massive that it acts like a giant lens, bending and magnifying the light of galaxies far behind it. Those background galaxies appear stretched into thin curved arcs. The arcs show how much mass, dark matter included, the cluster holds, and they let us see galaxies that would otherwise be too faint to study.</p></details>
+    <details><summary>What are tidal tails and streams?</summary><p>When galaxies pass close to each other or merge, gravity pulls out long streams of stars. These tails record a galaxy's history, but they are often much fainter than the sky around them, which makes them hard to find.</p></details>
+    <details><summary>What is a FITS file, and why not a JPEG?</summary><p>FITS is the standard file format of astronomy. It stores the measured brightness of every pixel as a number, together with information on where the telescope was pointing. A JPEG keeps only a picture adjusted for the eye, and the faintest signal is lost when it is made.</p></details>
+    <details><summary>Do I need my own telescope?</summary><p>No. Thousands of Hubble and Webb images are free to download from the MAST archive (see “Prepare an image” above), and the two sample images in the test let you try the service with one click.</p></details>
+    <details><summary>How do I read my result?</summary><p>Look for cyan shapes first: these are the arc-like structures. Switch the layers on and off or blink them to compare each one with the sky underneath, and zoom in to look closely. The verdict above the figures tells you whether the structures are larger than anything random noise produced in 20 control images. “What to expect” above explains each part.</p></details>
+    <details><summary>Can I use the images on this page?</summary><p>Yes. The Hubble images are public data from NASA, ESA and STScI. The figures and colour images in the gallery may be shared with the credit “Viscous Time Astro by Viscous Time Technologies. Hubble data: NASA, ESA and STScI.”</p></details>
   </div>
 </div></section>
 
@@ -492,5 +592,10 @@ $('runForm').addEventListener('submit', async e => {
 if (!PREVIEW) { const fd = new FormData(); fd.append('page', location.pathname); fetch(API + '/api/hit', {method: 'POST', body: fd}).catch(() => {}); }
 </script>
 <script>(function(){try{if(location.hostname!=="astro.vtt-tech.com"||navigator.doNotTrack==="1")return;var b=JSON.stringify({s:"astro",p:location.pathname,r:document.referrer,w:screen.width,t:(Intl.DateTimeFormat().resolvedOptions().timeZone||""),l:navigator.language||""});if(navigator.sendBeacon){navigator.sendBeacon("https://stats.vtt-tech.com/h",b)}else{fetch("https://stats.vtt-tech.com/h",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}})();</script>
+<script>
+(function(){const d=document.getElementById('lb');if(!d||!d.showModal)return;const im=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),dl=document.getElementById('lbDl');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;im.src=b.dataset.lb;im.alt=b.dataset.cap||'';cap.textContent=b.dataset.cap||'';dl.href=b.dataset.lb;d.showModal();});
+document.getElementById('lbX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+</script>
 </body>
 </html>
