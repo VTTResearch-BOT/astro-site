@@ -20,12 +20,12 @@
 <meta name="claude:search" content="Product page for Viscous Time Astro, software by Viscous Time Technologies that detects faint arcs, tidal structures and filaments in astronomical FITS images. Visitors explore results on real Hubble images in a layer viewer, read benchmark charts, register with name and e-mail and upload their own image to test. Dark observatory-style page with image viewer, charts and a registration form.">
 <meta name="description" content="Viscous Time Astro detects faint arcs, tidal tails and filaments in astronomical FITS images. No training, no GPU. Test it free on Hubble data or your own image.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Single dark theme by choice: an observatory at night. Layout: one centred column, wide viewer bands. */
+/* Base palette (dark); the light theme below overrides it. Layout: one centred column, wide viewer bands. */
 :root{color-scheme:dark;--bg:#070b14;--panel:#0e1524;--panel2:#141d30;--line:#243150;--text:#e8edf6;--muted:#9aa7bf;
 --cyan:#27e0f5;--amber:#ffc457;--rose:#ff7a90;--good:#5fe3a1;--display:"Instrument Serif",Georgia,serif;
---body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ink:var(--text);--sans:var(--body)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body)}
 a{color:var(--cyan)}img{max-width:100%}
@@ -41,8 +41,23 @@ section,#result{scroll-margin-top:70px}
 .btn[disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="theme-light">
+/* Light page, modern headlines (chosen Dec 2026). Space images keep their black backgrounds. */
+body.t-light{color-scheme:light;--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--line:#dbe2ee;--text:#0e1526;--muted:#56627a;--cyan:#007f9e;--amber:#a86200;--rose:#c2334f;--good:#13804f;--ink:#0e1526}
+body.t-light nav{background:rgba(245,247,251,.92)}
+body.t-light .btn.primary{color:#fff}
+body.t-light .stage,body.t-light .hero figure,body.t-light .fig img,body.t-light .gal img{background:#000}
+body.t-light .stage .hud,body.t-light .stage .zbar button,body.t-light .stage .zbar .zl{color:#e8edf6}
+body.t-light .hero figcaption{color:#c9d2e3}
+body.t-light dialog.lb{background:#05080f;color:#e8edf6}
+body.f-sans{--display:"Inter Tight",system-ui,sans-serif}
+body.f-sans h1,body.f-sans h2{font-weight:600;letter-spacing:-.025em;line-height:1.05}
+body.f-sans .info h3,body.f-sans .brand{font-weight:600;letter-spacing:-.02em}
+body.f-sans .hero h1{font-size:clamp(38px,5.4vw,62px)}
+body.f-sans h2{font-size:clamp(28px,3.6vw,40px)}
+</style>
 </head>
-<body>
+<body class="t-light f-sans">
 
 <style>
 nav{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);border-bottom:1px solid var(--line)}
