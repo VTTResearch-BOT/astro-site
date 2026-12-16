@@ -3,20 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viscous Time Astro: find faint lensing arcs and tidal structures in FITS images</title>
-<link rel="canonical" href="https://astro.vtt-tech.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Viscous Time Technologies">
-<meta property="og:title" content="Viscous Time Astro by Viscous Time Technologies">
-<meta property="og:description" content="Finds faint lensing arcs, tidal tails and filaments in astronomical FITS images. No training data, no GPU. Free online test.">
-<meta property="og:url" content="https://astro.vtt-tech.com/">
-<meta property="og:image" content="https://astro.vtt-tech.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Viscous Time Astro: faint lensing arcs detected in a Hubble image">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://astro.vtt-tech.com/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vtt-tech.com/#org","name":"Viscous Time Technologies","url":"https://vtt-tech.com/","sameAs":["https://www.youtube.com/@ViscousTimeTech"],"founder":{"@id":"https://vtt-tech.com/#raoul"}},{"@type":"Person","@id":"https://vtt-tech.com/#raoul","name":"Raoul Bianchetti","jobTitle":"Founder and Inventor","url":"https://vtt-tech.com/contact","sameAs":["https://orcid.org/0009-0001-4217-9438"],"worksFor":{"@id":"https://vtt-tech.com/#org"}},{"@type":"WebPage","@id":"https://astro.vtt-tech.com/","url":"https://astro.vtt-tech.com/","name":"Viscous Time Astro by Viscous Time Technologies","publisher":{"@id":"https://vtt-tech.com/#org"},"inLanguage":"en","about":{"@id":"https://astro.vtt-tech.com/#software"}},{"@type":"SoftwareApplication","@id":"https://astro.vtt-tech.com/#software","name":"Viscous Time Astro","url":"https://astro.vtt-tech.com/","applicationCategory":"ScientificApplication","operatingSystem":"Web","description":"Detects faint curved structures such as gravitational lensing arcs, tidal tails and filaments in astronomical FITS images, with no training data and no GPU, and checks every result against randomised control images.","keywords":"astronomical image analysis, FITS, gravitational lensing arcs, tidal tails, filaments, Hubble Space Telescope, low surface brightness","audience":{"@type":"Audience","audienceType":"Astronomers, astrophysics researchers and observatories"},"publisher":{"@id":"https://vtt-tech.com/#org"}}]}</script>
+<title>Viscous Time Astro</title>
 <meta name="claude:search" content="Product page for Viscous Time Astro, software by Viscous Time Technologies that detects faint arcs, tidal structures and filaments in astronomical FITS images. Visitors explore results on real Hubble images in a layer viewer, read benchmark charts, register with name and e-mail and upload their own image to test. Dark observatory-style page with image viewer, charts and a registration form.">
 <meta name="description" content="Viscous Time Astro detects faint arcs, tidal tails and filaments in astronomical FITS images. No training, no GPU. Test it free on Hubble data or your own image.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,7 +98,13 @@ nav a.l{color:var(--muted);text-decoration:none;font-size:14px}nav a.l:hover{col
 .viewer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;margin-top:28px;align-items:start}
 @media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:crosshair}
-.stage img{position:absolute;inset:0;width:100%;height:100%}
+.stage .pan{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.stage .pan img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.stage.zoomed{cursor:grab}.stage.dragging{cursor:grabbing}
+.stage .zbar{position:absolute;right:10px;top:10px;display:flex;gap:4px}
+.stage .zbar button{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:rgba(7,11,20,.85);color:var(--ink);font:500 16px var(--sans);cursor:pointer;line-height:1}
+.stage .zbar button:hover{border-color:var(--cyan)}
+.stage .zbar .zl{min-width:44px;width:auto;padding:0 6px;font:12px var(--mono);color:var(--muted)}
 .stage .hud{position:absolute;left:10px;bottom:10px;background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px var(--mono);color:var(--muted)}
 .tools{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
 .tools label{display:flex;gap:7px;align-items:center;cursor:pointer}.tools i{width:11px;height:11px;border-radius:3px;display:inline-block}
@@ -136,7 +129,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{col
 <section id="hubble"><div class="wrap">
   <div class="eyebrow">Real results</div>
   <h2>Five Hubble Space Telescope fields, analysed by the live service</h2>
-  <p class="lead">These are unedited outputs of the same service you can test below, run on public Hubble images. Switch the layers on and off, or blink them, to compare the detections with the sky underneath.</p>
+  <p class="lead">The detections are unedited outputs of the same service you can test below, run on public Hubble images. The sky underneath is shown in natural colour, combined from two or three Hubble filters. Switch the layers on and off, blink them, or zoom in to compare each detection with the galaxies behind it.</p>
   <div class="tabs" id="ptabs" role="tablist"></div>
   <div class="viewer"><div id="pview"></div><div class="info" id="pinfo"></div></div>
 </div></section>
@@ -315,12 +308,36 @@ const nf = n => n == null ? '–' : Number(n).toLocaleString('en-US');
 function viewer(el, base, layers, size) {
   el.innerHTML = '';
   const stage = document.createElement('div'); stage.className = 'stage';
+  const pan = document.createElement('div'); pan.className = 'pan';
   const hud = document.createElement('div'); hud.className = 'hud'; hud.textContent = 'x –  y –';
-  const b = new Image(); b.src = base; b.alt = 'Analysed image'; stage.append(b);
-  const imgs = layers.map(l => { const i = new Image(); i.src = l.src; i.alt = l.label; i.style.display = l.on ? '' : 'none'; stage.append(i); return i; });
-  stage.append(hud);
-  stage.addEventListener('mousemove', e => { const r = stage.getBoundingClientRect();
-    hud.textContent = 'x ' + Math.floor((e.clientX - r.left) / r.width * size[0]) + '  y ' + Math.floor((1 - (e.clientY - r.top) / r.height) * size[1]); });
+  const b = new Image(); b.src = base; b.alt = 'Analysed image'; b.draggable = false; pan.append(b);
+  const imgs = layers.map(l => { const i = new Image(); i.src = l.src; i.alt = l.label; i.draggable = false; i.style.display = l.on ? '' : 'none'; pan.append(i); return i; });
+  /* zoom and pan: buttons, double-click to zoom in at a point, drag to move */
+  let z = 1, tx = 0, ty = 0;
+  const zl = document.createElement('button');
+  const apply = () => { const w = stage.clientWidth, h = stage.clientHeight;
+    tx = Math.min(0, Math.max(w - w * z, tx)); ty = Math.min(0, Math.max(h - h * z, ty));
+    pan.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+    stage.classList.toggle('zoomed', z > 1); zl.textContent = z + '×'; };
+  const zoomAt = (nz, cx, cy) => { nz = Math.max(1, Math.min(8, nz));
+    tx = cx - (cx - tx) * nz / z; ty = cy - (cy - ty) * nz / z; z = nz; apply(); };
+  const zbar = document.createElement('div'); zbar.className = 'zbar';
+  const mk = (t, lab, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.setAttribute('aria-label', lab); x.addEventListener('click', e => { e.stopPropagation(); fn(); }); zbar.append(x); return x; };
+  mk('−', 'Zoom out', () => zoomAt(z / 2, stage.clientWidth / 2, stage.clientHeight / 2));
+  zl.type = 'button'; zl.className = 'zl'; zl.setAttribute('aria-label', 'Reset zoom'); zl.title = 'Show the whole image';
+  zl.addEventListener('click', e => { e.stopPropagation(); z = 1; tx = ty = 0; apply(); }); zbar.append(zl);
+  mk('+', 'Zoom in', () => zoomAt(z * 2, stage.clientWidth / 2, stage.clientHeight / 2));
+  stage.addEventListener('dblclick', e => { const r = stage.getBoundingClientRect(); zoomAt(z * 2, e.clientX - r.left, e.clientY - r.top); });
+  let drag = null;
+  stage.addEventListener('pointerdown', e => { if (z === 1 || e.target.closest('.zbar')) return; drag = [e.clientX - tx, e.clientY - ty]; stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointerup', () => { drag = null; stage.classList.remove('dragging'); });
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect();
+    if (drag) { tx = e.clientX - drag[0]; ty = e.clientY - drag[1]; apply(); }
+    const px = (e.clientX - r.left - tx) / z / r.width, py = (e.clientY - r.top - ty) / z / r.height;
+    hud.textContent = 'x ' + Math.floor(px * size[0]) + '  y ' + Math.floor((1 - py) * size[1]); });
+  stage.style.touchAction = 'pan-y';
+  stage.append(pan, zbar, hud); apply();
+  new ResizeObserver(apply).observe(stage);
   const tools = document.createElement('div'); tools.className = 'tools';
   layers.forEach((l, k) => { const lab = document.createElement('label');
     lab.innerHTML = '<input type="checkbox" ' + (l.on ? 'checked' : '') + '><i style="background:' + l.color + '"></i>' + l.label;
@@ -330,7 +347,9 @@ function viewer(el, base, layers, size) {
   const blink = document.createElement('button'); blink.type = 'button'; blink.className = 'btn'; blink.style.padding = '5px 11px'; blink.style.fontSize = '13px'; blink.textContent = 'Blink layers';
   let t = null; blink.addEventListener('click', () => { if (t) { clearInterval(t); t = null; imgs.forEach(i => i.style.visibility = ''); blink.textContent = 'Blink layers'; }
     else { let on = true; t = setInterval(() => { on = !on; imgs.forEach(i => i.style.visibility = on ? '' : 'hidden'); }, 650); blink.textContent = 'Stop blinking'; } });
-  tools.append(blink); el.append(stage, tools);
+  tools.append(blink);
+  const tip = document.createElement('span'); tip.style.fontSize = '13px'; tip.textContent = 'Double-click to zoom, drag to move.'; tools.append(tip);
+  el.append(stage, tools);
 }
 const layerSet = (p, src) => [
   {label: 'Arc-like structures', color: 'var(--cyan)', src: src('detections'), on: true},
@@ -459,6 +478,5 @@ $('runForm').addEventListener('submit', async e => {
 /* invisible visitor counter: no cookies, counted on our own server only */
 if (!PREVIEW) { const fd = new FormData(); fd.append('page', location.pathname); fetch(API + '/api/hit', {method: 'POST', body: fd}).catch(() => {}); }
 </script>
-<script>(function(){try{if(location.hostname!=="astro.vtt-tech.com"||navigator.doNotTrack==="1")return;var b=JSON.stringify({s:"astro",p:location.pathname,r:document.referrer,w:screen.width,t:(Intl.DateTimeFormat().resolvedOptions().timeZone||""),l:navigator.language||""});if(navigator.sendBeacon){navigator.sendBeacon("https://stats.vtt-tech.com/h",b)}else{fetch("https://stats.vtt-tech.com/h",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}})();</script>
 </body>
 </html>
