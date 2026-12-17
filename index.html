@@ -87,7 +87,7 @@ nav a.l{color:var(--muted);text-decoration:none;font-size:14px}nav a.l:hover{col
     <div class="eyebrow">Astronomical image analysis · free online test</div>
     <h1>Find the faint arcs and tidal structures hiding in your images.</h1>
     <p>Viscous Time Astro detects faint curved structures, such as gravitational lensing arcs, tidal tails and filaments, directly in linear FITS images. It needs no training data and no GPU, and it checks every result against randomised control images.</p>
-    <div class="cta"><a class="btn primary" href="#test">Test your own image free</a><a class="btn" href="#hubble">See it on Hubble images</a></div>
+    <div class="cta"><a class="btn primary" href="#test">Test your own image free</a><a class="btn" href="#demo">Watch the 2-min demo</a><a class="btn" href="#hubble">See it on Hubble images</a></div>
   </div>
   <figure>
     <img src="assets/arc_base.jpg" alt="Hubble image of galaxy cluster MACS J0416">
@@ -288,6 +288,39 @@ dialog.lb .bar a,dialog.lb .bar button{flex:none}
   <div class="eyebrow">Free online test</div>
   <h2>Test it on your own image</h2>
   <p class="lead">Enter your name and e-mail address once, then upload a FITS image, or two filters of the same field. You can also start with our sample Hubble images. Results arrive in a few seconds.</p>
+  <style>
+  .demo{margin:26px 0 30px;max-width:960px;scroll-margin-top:90px}
+  .demo .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1020;box-shadow:0 10px 30px rgba(14,21,38,.12)}
+  .demo video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0b1020}
+  .demo .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-left:52%;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(11,16,32,0) 45%,rgba(11,16,32,.55));color:#fff;font:600 17px var(--sans,inherit)}
+  .demo .play i{width:78px;height:78px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .15s}
+  .demo .play:hover i{transform:scale(1.07)}
+  .demo .play i:after{content:"";margin-left:6px;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #fff}
+  .demo .play span{font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  @media(max-width:640px){.demo .play{padding-left:64%}.demo .play i{width:48px;height:48px}.demo .play i:after{margin-left:4px;border-width:10px 0 10px 16px}.demo .play span{display:none}}
+  .demo p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  </style>
+  <div class="demo" id="demo">
+    <div class="frame">
+      <video id="demoVid" playsinline preload="none" poster="assets/demo_poster.jpg" aria-label="Viscous Time Astro demo video"></video>
+      <button class="play" type="button" id="demoPlay" aria-label="Play the 2-minute demo video"><i></i><span>Watch the 2-minute demo</span></button>
+    </div>
+    <p>How it works, start to finish: cut a piece of a large telescope image, sign up, upload two Hubble filters and explore the result.</p>
+  </div>
+  <script>
+  (function(){
+    var v=document.getElementById('demoVid'),b=document.getElementById('demoPlay'),SRC='media/demo/demo.m3u8',on=false;
+    function start(){
+      if(on) return; on=true; b.style.display='none'; v.controls=true;
+      if(v.canPlayType('application/vnd.apple.mpegurl')){ v.src=SRC; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); return; }
+      var s=document.createElement('script'); s.src='assets/hls.min.js';
+      s.onload=function(){ if(window.Hls&&Hls.isSupported()){ var h=new Hls(); h.loadSource(SRC); h.attachMedia(v);
+        h.on(Hls.Events.MANIFEST_PARSED,function(){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }); } };
+      document.head.appendChild(s);
+    }
+    b.addEventListener('click',start);
+  })();
+  </script>
   <div class="preview" id="previewNote"><b>Preview copy of the page.</b> The live analysis service is not connected here, so the analysis shows a stored sample result and the script download is inactive.</div>
   <div class="steps">
     <div class="box">
