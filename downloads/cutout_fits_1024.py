@@ -4,20 +4,20 @@ cutout_fits_1024.py  -  Viscous Time Research Team
 
 Cuts a 1024 x 1024 piece out of a large FITS image (e.g. a 580 MB HST/JWST
 mosaic) without loading the whole file into memory, and writes it as a
-single-HDU 32-bit float FITS file of exactly 4,199,040 bytes, the same layout
-as hudf_1024.fits.
+single-HDU 32-bit float FITS file of exactly 4,199,040 bytes, ready to upload
+to Viscous Time Astro (https://astro.vtt-tech.com).
 
 Needs only Python 3. NumPy is optional and is used only for the final
-alignment check (--verify-ref).
+alignment check (--ref).
 
-Usage
-  python3 cutout_fits_1024.py BIG.fits [OUT.fits] [--ref hudf_1024.fits]
-                              [--offset-x N] [--offset-y N] [--size 1024]
+Usage (on Windows type  py  instead of  python3)
+  python3 cutout_fits_1024.py BIG.fits [OUT.fits] [--ref FIRST_CUTOUT.fits]
+                              [--x0 N --y0 N] [--size 1024]
 
   BIG.fits   the large mosaic (.fits or .fits.gz)
   OUT.fits   output name; if left out it is named from the FILTER keyword,
-             e.g. hudf_F606W_1024.fits
-  --ref      the existing 1024 cutout (hudf_1024.fits). If both files carry
+             e.g. cutout_F606W_1024.fits
+  --ref      a cutout you already made from another filter. If both files carry
              sky coordinates (WCS), the new cutout is centred on exactly the
              same point of sky. Without --ref, or without WCS, the central
              1024 x 1024 of the mosaic is taken.
@@ -245,7 +245,10 @@ def verify(out_path, ref_path):
         import numpy as np
     except ImportError:
         print('\n[check] NumPy is not installed, so the alignment check was skipped.')
-        print('        Install it with:  sudo apt install -y python3-numpy   then run again.')
+        print('        To install it, then run again:')
+        print('          Windows:        py -m pip install numpy')
+        print('          macOS:          python3 -m pip install numpy')
+        print('          Ubuntu/Debian:  sudo apt install -y python3-numpy')
         return
 
     def load(p):
@@ -296,7 +299,7 @@ def verify(out_path, ref_path):
     if dx == 0 and dy == 0 and peak > 8:
         print('        STATUS: PIXEL-EXACT CO-REGISTRATION CONFIRMED')
     elif peak <= 8:
-        print('        STATUS: correlation too weak to judge; send the file to Claude to check.')
+        print('        STATUS: correlation too weak to judge; compare the two cutouts by eye before uploading.')
     else:
         print('        STATUS: SHIFTED. Run again adding:  --offset-x %d --offset-y %d'
               % (-dx, -dy))
@@ -360,7 +363,7 @@ def main():
                          % (size, size, x0, y0, nx, ny))
     print('Cutting %s: columns %d-%d, rows %d-%d' % (how, x0, x0 + size - 1, y0, y0 + size - 1))
 
-    out = args.output or ('hudf_%s_1024.fits' % (filt.upper() if filt else 'bandB'))
+    out = args.output or ('cutout_%s_1024.fits' % (filt.upper() if filt else 'image'))
     if os.path.abspath(out) == os.path.abspath(args.input):
         raise SystemExit('Output name is the same as the input; choose another name.')
     bscale, bzero = float(h.get('BSCALE', 1.0)), float(h.get('BZERO', 0.0))
@@ -380,7 +383,7 @@ def main():
     empty = sum(1 for v in vals if v == 0.0 or v != v)
     print('Empty (zero or NaN) pixels in the cutout: %.1f%%' % (100.0 * empty / len(vals)))
     if empty > 0.2 * len(vals):
-        print('WARNING: a large part of this cutout has no data; tell Claude before using it.')
+        print('WARNING: a large part of this cutout has no data. Choose another window with --x0 and --y0.')
 
     if ref:
         verify(out, ref)
