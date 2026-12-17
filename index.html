@@ -347,7 +347,13 @@ dialog.lb .bar a,dialog.lb .bar button{flex:none}
           <option value="xdf">Sample: Hubble eXtreme Deep Field, no massive cluster (2 filters)</option></select></div>
         <div id="uFiles"><div class="two">
           <div class="field"><label for="uA">Image A (required)</label><input type="file" id="uA" accept=".fits,.fit,.fts"></div>
-          <div class="field"><label for="uB">Image B, second filter (optional)</label><input type="file" id="uB" accept=".fits,.fit,.fts"></div></div></div>
+          <div class="field"><label for="uB">Image B, second filter (optional)</label><input type="file" id="uB" accept=".fits,.fit,.fts"></div></div>
+          <p class="cuthint"><b>Large mosaic? Choose the full file.</b> Your browser cuts a 1024 × 1024 window from it and uploads only that piece. Nothing to install.</p>
+          <div id="cutUI" hidden>
+            <div class="cutwrap"><canvas id="cutCv" width="10" height="10" aria-label="Preview of image A with the window to analyse"></canvas>
+            <div class="cutinfo"><div id="cutA"></div><div id="cutB"></div>
+              <div class="cutbtns"><button type="button" class="btn" id="cutCentre">Centre the window</button><button type="button" class="btn" id="cutSave">Save the cut piece</button></div></div></div>
+          </div></div>
         <div class="field"><label for="uGoal">What are you looking for?</label><select id="uGoal">
           <option value="faint">Faint structures in the background sky (bright objects are set aside)</option>
           <option value="bright">Bright arcs and tails (only stars are set aside)</option></select></div>
@@ -355,8 +361,8 @@ dialog.lb .bar a,dialog.lb .bar button{flex:none}
         <div class="msg" id="runMsg" role="status"></div>
       </form>
       <ul class="limits">
-        <li>FITS images up to 80 MB and 8192 × 8192 pixels per file. 8, 16 and 32-bit data are accepted.</li>
-        <li>The analysis runs on a window of up to 1024 × 1024 pixels. Larger images are analysed at their centre.</li>
+        <li>The analysis runs on a window of up to 1024 × 1024 pixels. Larger images and mosaics of any size are cut to that window in your browser, and only the window is uploaded.</li>
+        <li>8, 16, 32 and 64-bit FITS data are accepted. Smaller images up to 80 MB are uploaded as they are.</li>
         <li>Up to 10 analyses per hour and 40 per day per person.</li>
         <li>Your images are deleted from the server as soon as the result is returned.</li>
       </ul>
@@ -384,11 +390,17 @@ kbd{font:500 12px var(--mono,monospace);border:1px solid var(--line);border-bott
 #prepare pre{white-space:pre-wrap;word-break:break-all}
 #prepare pre.ok{border-left:3px solid #2f9e6f;white-space:pre;word-break:normal;overflow-x:auto;font-size:12px}
 .rnote{margin:14px 0 0;font-size:14px;color:var(--muted);max-width:900px}
+.cuthint{font-size:14px;color:var(--muted);margin:2px 0 10px}
+#cutUI{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;background:var(--panel)}
+.cutwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+#cutCv{width:100%;max-width:240px;height:auto;border-radius:6px;cursor:crosshair;background:#0b1020;image-rendering:auto}
+.cutinfo{flex:1;min-width:200px;font-size:14px}.cutinfo p{margin:0 0 8px}.cutinfo .w{color:#b4541a}
+.cutbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.cutbtns .btn{padding:6px 12px;font-size:13px}
 </style>
 <section id="prepare"><div class="wrap">
   <div class="eyebrow">Prepare an image</div>
   <h2>Where to find images and how to cut them to size</h2>
-  <p class="lead">Full Hubble and Webb mosaics are hundreds of megabytes. The service analyses a 1024 × 1024 pixel window, so the simplest route is to cut that window out first.</p>
+  <p class="lead">Full Hubble and Webb mosaics are hundreds of megabytes. The service analyses a 1024 × 1024 pixel window. The test page cuts that window from the full file in your browser, or you can cut it yourself with our script.</p>
   <div class="box" style="margin-top:24px">
     <h3>What “raw data” means here</h3>
     <p>A telescope camera records many raw frames. Before analysis they are calibrated (bias, dark and flat-field corrections) and combined into one <b>science image</b>. Hubble and Webb archive images are already in this form. The service needs that science image as a FITS file, with the pixel values still proportional to the light received, which astronomers call <b>linear</b>. A JPEG or PNG, or any image that has been stretched, sharpened or noise-reduced, has already lost the faint signal the engine looks for.</p>
@@ -413,7 +425,8 @@ kbd{font:500 12px var(--mono,monospace);border:1px solid var(--line);border-bott
       <li><a href="https://archive.stsci.edu/prepds/frontier/">Hubble Frontier Fields</a> lensing clusters</li>
       <li><a href="https://mast.stsci.edu/">MAST portal</a> for any Hubble or Webb target</li></ul></div>
     <div class="box"><h3>2. Cut a 1024 × 1024 window</h3>
-      <p>Our free helper script cuts a window from a mosaic of any size without loading it into memory. It needs only Python 3.</p>
+      <p class="pick" style="margin-top:8px"><b>Easiest: nothing to install.</b> In <a href="#test">the test</a>, choose the full file. Your browser cuts the window for you, shows where it is, and uploads only that piece. You can also save the cut piece there.</p>
+      <p>To cut files on your own computer, for example many at once, use our free helper script. It cuts a window from a mosaic of any size without loading it into memory and needs only Python 3.</p>
       <p><a class="btn" href="downloads/cutout_fits_1024.py" download>Download cutout_fits_1024.py</a></p>
       <div class="ostabs" role="tablist"><button type="button" data-os="win" role="tab">Windows</button><button type="button" data-os="mac" role="tab">macOS</button><button type="button" data-os="lin" role="tab">Linux</button></div>
       <div class="ospane" data-os="win"><ol>
@@ -456,6 +469,7 @@ Empty (zero or NaN) pixels in the cutout: 0.0%</pre>
     <p style="margin-top:10px">A long cyan shape that follows a faint feature you can see in the image is the strongest kind of result. Compact amber detections are usually the bright cores of galaxies. Treat every detection as a candidate and confirm it with other filters, other images or published catalogues.</p>
   </div>
 </div></section>
+<script src="assets/fitscut.js"></script>
 <script>
 (function(){
   var tabs=document.querySelectorAll('.ostabs button'),panes=document.querySelectorAll('.ospane'),pyc=document.querySelectorAll('.pyc');
@@ -673,19 +687,136 @@ $('regForm').addEventListener('submit', async e => {
   $('regBtn').disabled = false;
 });
 $('uSrc').addEventListener('change', () => $('uFiles').style.display = $('uSrc').value === 'upload' ? '' : 'none');
+/* In-browser cutting of large FITS files (assets/fitscut.js) */
+const CUT = (() => {
+  const SIZE = 1024, MAXUP = 80 * 1024 * 1024, st = {a: null, b: null, pv: null, busy: 0};
+  const mb = n => (n / 1e6 >= 10 ? Math.round(n / 1e6) : (n / 1e6).toFixed(1)) + ' MB';
+  const big = i => i && i.ok && i.nx >= SIZE && i.ny >= SIZE && (i.nx > SIZE || i.ny > SIZE);
+  const range = (x0, y0) => 'columns ' + x0 + '–' + (x0 + SIZE - 1) + ', rows ' + y0 + '–' + (y0 + SIZE - 1);
+  async function inspect(f) {
+    const info = await FitsCut.inspect(f);
+    if (big(info)) return {f, info, cut: true};
+    if (f.size > MAXUP) throw new Error(info.ok ? 'This image is ' + info.nx + ' × ' + info.ny + ' pixels, smaller than the 1024 × 1024 window, but larger than 80 MB. Please save it as a single 2-D image.' : 'No single 2-D image was found in this file, and it is too large to upload as it is. Please save one image plane as a FITS file.');
+    return {f, info, cut: false};
+  }
+  function boxB() {
+    const A = st.a, B = st.b; if (!B || !B.cut) return;
+    let m;
+    if (A && A.info.ok) m = A.cut ? FitsCut.matchBox(A.info, A.x0, A.y0, B.info, SIZE) : FitsCut.matchBox(A.info, 0, 0, B.info, SIZE, A.info.nx, A.info.ny);
+    else { const d = FitsCut.defaultBox(B.info, SIZE); m = {x0: d[0], y0: d[1], wcs: false, scaleOk: true}; }
+    Object.assign(B, m);
+  }
+  function text() {
+    const A = st.a, B = st.b;
+    const line = (X, lab) => {
+      if (!X) return '';
+      if (X.err) return '<p class="w"><b>' + lab + ':</b> ' + esc(X.err) + '</p>';
+      const i = X.info, desc = i.ok ? i.nx + ' × ' + i.ny + ' px' + (i.filter ? ', filter ' + esc(i.filter) : '') : 'FITS file';
+      if (!X.cut) return '<p><b>' + lab + ':</b> ' + desc + ', ' + mb(X.f.size) + '. Uploaded as it is.</p>';
+      const out = X.x0 < 0 || X.y0 < 0 || X.x0 + SIZE > i.nx || X.y0 + SIZE > i.ny;
+      let t = '<p><b>' + lab + ':</b> ' + desc + ', ' + mb(X.f.size) + '. ' + (out ? '<span class="w">The matching window is not fully inside this image. Move the window on the preview.</span>' : 'Window ' + range(X.x0, X.y0) + '.');
+      if (X === B && X.wcs) t += ' Matched to image A by sky position.';
+      if (X === B && X.wcs === false && A) t += ' <span class="w">No sky coordinates to match: the same pixel window is used. Check that both files show the same field.</span>';
+      if (X === B && X.scaleOk === false) t += ' <span class="w">The pixel scales differ, so the two windows will not match pixel for pixel.</span>';
+      if (X.empty != null && X.empty > 0.2) t += ' <span class="w">' + Math.round(X.empty * 100) + '% of this window has no data. Click another place on the preview.</span>';
+      return t + '</p>';
+    };
+    $('cutA').innerHTML = line(A, 'Image A') + (A && A.cut ? '<p style="color:var(--muted)">Click the preview to move the cyan window. Only this 1024 × 1024 piece (4 MB) is uploaded.</p>' : '');
+    $('cutB').innerHTML = line(B, 'Image B');
+    $('cutSave').style.display = (A && A.cut) || (B && B.cut) ? '' : 'none';
+    $('cutCentre').style.display = A && A.cut ? '' : 'none';
+  }
+  function draw() {
+    const cv = $('cutCv'), A = st.a, P = st.pv;
+    if (!A || !A.cut || !P) { cv.style.display = 'none'; return; }
+    cv.style.display = ''; cv.width = P.w; cv.height = P.h;
+    const g = cv.getContext('2d'); g.putImageData(new ImageData(P.rgba, P.w, P.h), 0, 0);
+    const s = P.step, x = A.x0 / s, y = P.h - (A.y0 + SIZE) / s, w = SIZE / s;
+    g.lineWidth = Math.max(1.5, P.w / 160); g.strokeStyle = '#22d3ee'; g.fillStyle = 'rgba(34,211,238,.12)';
+    g.fillRect(x, y, w, w); g.strokeRect(x, y, w, w);
+  }
+  let emptyT = 0;
+  function checkEmpty() {                       // quiet background check of the chosen windows
+    clearTimeout(emptyT);
+    emptyT = setTimeout(async () => {
+      for (const X of [st.a, st.b]) if (X && X.cut) {
+        try { const r = await FitsCut.cut(X.f, X.info, X.x0, X.y0, SIZE); X.empty = r.empty; } catch (e) { X.empty = null; }
+      }
+      text();
+    }, 250);
+  }
+  function refresh() { boxB(); text(); draw(); checkEmpty(); }
+  async function pick(which) {
+    const f = $(which === 'a' ? 'uA' : 'uB').files[0];
+    st[which] = null; if (which === 'a') st.pv = null;
+    if (!f) { $('cutUI').hidden = !(st.a || st.b); refresh(); return; }
+    $('cutUI').hidden = false; $('cutA').innerHTML = '<p><span class="spin"></span>Reading the image…</p>';
+    const my = ++st.busy;
+    try {
+      const X = await inspect(f);
+      if (X.cut && which === 'a') { const d = FitsCut.defaultBox(X.info, SIZE); X.x0 = d[0]; X.y0 = d[1]; st.pv = await FitsCut.preview(f, X.info, 360); }
+      if (my !== st.busy && which === 'a') return;
+      st[which] = X;
+    } catch (e) { st[which] = {f, err: e.message}; }
+    refresh();
+  }
+  $('uA').addEventListener('change', () => pick('a'));
+  $('uB').addEventListener('change', () => pick('b'));
+  $('cutCv').addEventListener('click', ev => {
+    const A = st.a, P = st.pv; if (!A || !A.cut || !P) return;
+    const cv = $('cutCv'), r = cv.getBoundingClientRect();
+    const px = (ev.clientX - r.left) * P.w / r.width, py = (ev.clientY - r.top) * P.h / r.height;
+    const cx = px * P.step, cy = (P.h - py) * P.step;
+    A.x0 = Math.max(0, Math.min(A.info.nx - SIZE, Math.round(cx - SIZE / 2)));
+    A.y0 = Math.max(0, Math.min(A.info.ny - SIZE, Math.round(cy - SIZE / 2)));
+    A.empty = null; if (st.b) st.b.empty = null; refresh();
+  });
+  $('cutCentre').addEventListener('click', () => { const A = st.a; if (!A || !A.cut) return; [A.x0, A.y0] = FitsCut.defaultBox(A.info, SIZE); A.empty = null; if (st.b) st.b.empty = null; refresh(); });
+  async function make(X) {
+    if (!X) return null;
+    if (X.err) throw new Error(X.err);
+    if (!X.cut) return X.f;
+    const r = await FitsCut.cut(X.f, X.info, X.x0, X.y0, SIZE);
+    X.empty = r.empty; text();
+    if (r.empty > 0.2) throw new Error(Math.round(r.empty * 100) + '% of the window in ' + X.f.name + ' has no data. Click another place on the preview, then press Analyse again.');
+    return new File([r.blob], r.name, {type: 'application/fits'});
+  }
+  $('cutSave').addEventListener('click', async () => {
+    try {
+      for (const X of [st.a, st.b]) if (X && X.cut) {
+        const f = await make(X), u = URL.createObjectURL(f), l = document.createElement('a');
+        l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise(ok => setTimeout(ok, 400));
+      }
+    } catch (e) { say($('runMsg'), 'err', e.message); }
+  });
+  return {
+    async files() {
+      const fa = $('uA').files[0], fb = $('uB').files[0];
+      if (fa && (!st.a || st.a.f !== fa)) await pick('a');
+      if (fb && (!st.b || st.b.f !== fb)) await pick('b');
+      if ((st.a && st.a.cut) || (st.b && st.b.cut)) say($('runMsg'), 'info', '<span class="spin"></span>Cutting the window in your browser…');
+      return [await make(st.a), fb ? await make(st.b) : null];
+    }
+  };
+})();
 $('runForm').addEventListener('submit', async e => {
   e.preventDefault();
   const src = $('uSrc').value, a = $('uA').files[0], b = $('uB').files[0];
   if (!VKEY) return say($('runMsg'), 'err', 'Please enter your details in step 1 first.');
   if (src === 'upload' && !a) return say($('runMsg'), 'err', 'Please choose a FITS image for Image A, or pick one of the sample images.');
-  if (src === 'upload' && [a, b].some(f => f && f.size > 80 * 1024 * 1024)) return say($('runMsg'), 'err', 'Each file can be up to 80 MB. Please cut a smaller region first (see “Prepare an image”).');
+  let upA = a, upB = b;
+  if (src === 'upload') {
+    try { $('runBtn').disabled = true; [upA, upB] = await CUT.files(); }
+    catch (err) { $('runBtn').disabled = false; return say($('runMsg'), 'err', err.message); }
+  }
   say($('runMsg'), 'info', '<span class="spin"></span>Analysing. This usually takes 5 to 15 seconds, plus upload time.'); $('runBtn').disabled = true;
   try {
     let r, src2;
     if (PREVIEW) { await new Promise(ok => setTimeout(ok, 900)); const p = P[src === 'xdf' ? 2 : ($('uGoal').value === 'bright' ? 0 : 1)];
       r = p; src2 = n => 'assets/' + p.id + '_' + (n === 'base' ? 'base.jpg' : n + '.png'); }
     else { const fd = new FormData(); fd.append('goal', $('uGoal').value);
-      if (src === 'upload') { fd.append('band_a', a); if (b) fd.append('band_b', b); } else fd.append('sample', src);
+      if (src === 'upload') { fd.append('band_a', upA, upA.name); if (upB) fd.append('band_b', upB, upB.name); } else fd.append('sample', src);
       r = await call('/api/analyze', {method: 'POST', body: fd, headers: {'X-Visitor-Key': VKEY}});
       src2 = n => 'data:image/' + (n === 'base' ? 'jpeg' : 'png') + ';base64,' + r.images[n === 'base' ? 'base_jpg' : n + '_png']; }
     $('result').style.display = 'block';
