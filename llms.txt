@@ -22,3 +22,15 @@
 - Product page: https://astro.vtt-tech.com/
 - Company: https://vtt-tech.com/
 - Contact: info.astro@vtt-tech.com
+
+## Other software by Viscous Time Technologies
+
+Viscous Time Technologies builds and licenses software and patent-pending technologies based on methods by Raoul Bianchetti, with products for energy storage, shipping, banking, insurance, cloud computing, inspection and imaging, gaming and astronomy. All products: https://vtt-tech.com/software
+
+- [Viscous Time Energy](https://energy.vtt-tech.com/): battery storage software: when to charge, sell or wait, checked every 15 minutes
+- [Maritime and Logistics Risk Engine](https://maritime.vtt-tech.com/): voyage decision support for liner shipping: sea speed, port omission or call swap at each departure
+- [Intraday Liquidity Sequencer](https://liquidity.vtt-tech.com/): times outgoing payments so banks and payment firms meet every deadline with a lower opening balance
+- [Reinsurance Strategy Engine](https://reinsurance.vtt-tech.com/): independent analysis of reinsurance programmes for insurers, MGAs and captives
+- [GPU Compute Strategy Engine](https://compute.vtt-tech.com/): compares ways to buy AWS GPU capacity on cost and budget risk
+- [Viscous Time Vision](https://vision.vtt-tech.com/): detects and measures hairline cracks for industrial inspection and fine blood vessels for biomedical research
+- [CertaMaths Engine](https://certamaths.vtt-tech.com/): exact slot game mathematics: RTP, volatility and win odds by counting every reel combination
